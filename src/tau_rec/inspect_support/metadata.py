@@ -55,7 +55,7 @@ def _model_args(model: Model) -> dict[str, Any]:
 def resolved_user_model() -> Model | None:
     """The ``user`` role model, or None when its client cannot be built.
 
-    Building the default ``openai/gpt-5-mini`` client needs OPENAI_API_KEY.
+    Building the default ``openai/gpt-5.4-mini-2026-03-17`` client needs OPENAI_API_KEY.
     Recording metadata must never need credentials: without them the task
     still builds, and fails only when the simulator is actually called.
     """

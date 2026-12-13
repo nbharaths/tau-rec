@@ -1,10 +1,10 @@
 """τ-Rec movies-v1 as an Inspect task.
 
     uv run inspect eval src/tau_rec/inspect_task.py@tau_rec_movies \\
-      --model openai/gpt-5-mini -M responses_api=false
+      --model openai/gpt-5.4-mini-2026-03-17 -M responses_api=false
 
 The agent under test is ``--model``; the simulated user is the ``user`` role
-(default ``openai/gpt-5-mini``). Each sample is one native τ-Rec trial, scored
+(default ``openai/gpt-5.4-mini-2026-03-17``). Each sample is one native τ-Rec trial, scored
 by the native evaluator; the default 4 epochs report pass^1, pass^2 and
 pass^4. For another epoch count N, name only reducers with k <= N:
 ``--epochs N --epochs-reducer pass_k_1[,pass_k_2...]``.

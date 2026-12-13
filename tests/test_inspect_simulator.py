@@ -96,8 +96,8 @@ def no_sleep(monkeypatch):
 def test_default_user_model_resolution_no_call(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "dummy")
     model = user_model()
-    assert DEFAULT_USER_MODEL == "openai/gpt-5-mini"
-    assert str(model) == "openai/gpt-5-mini"
+    assert DEFAULT_USER_MODEL == "openai/gpt-5.4-mini-2026-03-17"
+    assert str(model) == "openai/gpt-5.4-mini-2026-03-17"
     assert model.role == "user"
     assert model.config.temperature == 1.0
     assert model.model_args["responses_api"] is False
@@ -106,10 +106,10 @@ def test_default_user_model_resolution_no_call(monkeypatch):
 
 def test_user_model_distinct_from_agent(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "dummy")
-    monkeypatch.setenv("INSPECT_EVAL_MODEL", "openai/gpt-5-mini")
+    monkeypatch.setenv("INSPECT_EVAL_MODEL", "openai/gpt-5.4-mini-2026-03-17")
     agent = get_model()
     simulator = user_model()
-    assert str(agent) == str(simulator) == "openai/gpt-5-mini"
+    assert str(agent) == str(simulator) == "openai/gpt-5.4-mini-2026-03-17"
     assert simulator is not agent
     # The agent keeps Inspect's own defaults for the name.
     assert agent.api.responses_api is True

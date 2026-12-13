@@ -176,7 +176,7 @@ def test_keyless_eval_without_user_role_builds_task(tmp_path, monkeypatch):
     # builds; only the simulator call fails, as a sample error.
     for name in ("OPENAI_API_KEY", "AZUREAI_OPENAI_API_KEY"):
         monkeypatch.delenv(name, raising=False)
-    # An earlier test may have memoized a keyed openai/gpt-5-mini client.
+    # An earlier test may have memoized a keyed openai/gpt-5.4-mini-2026-03-17 client.
     from inspect_ai.model import _model as inspect_model
 
     monkeypatch.setattr(inspect_model, "_models", {})
@@ -184,7 +184,7 @@ def test_keyless_eval_without_user_role_builds_task(tmp_path, monkeypatch):
                epochs=Epochs(1, ["pass_k_1"]), log_dir=str(tmp_path))
     assert log.status == "success", log.error
     meta = log.eval.metadata
-    assert meta["simulator_model"] == "openai/gpt-5-mini"
+    assert meta["simulator_model"] == "openai/gpt-5.4-mini-2026-03-17"
     assert meta["caveats"] == ["simulator_settings_unresolved"]
     assert meta["request_settings"]["simulator"] is None
     assert meta["request_settings"]["agent"] == {"temperature": 0.0}
@@ -588,15 +588,15 @@ def test_metadata_default_user_model_and_agent_settings(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test-dummy")
 
     def build():
-        active = get_model("openai/gpt-5-mini")
+        active = get_model("openai/gpt-5.4-mini-2026-03-17")
         meta = comparability_metadata(active, user_model())
         agent = InspectAgent(active, "", [])
         return meta, agent._generate_config(), active_generate_config()
 
     meta, agent_config, _ = _in_eval_context(
-        build, model=get_model("openai/gpt-5-mini"), roles={}
+        build, model=get_model("openai/gpt-5.4-mini-2026-03-17"), roles={}
     )
-    assert meta["simulator_model"] == "openai/gpt-5-mini"
+    assert meta["simulator_model"] == "openai/gpt-5.4-mini-2026-03-17"
     assert meta["model_args"]["simulator"] == {"responses_api": False}
     assert meta["request_settings"]["simulator"]["temperature"] == 1.0
     assert meta["request_settings"]["agent"] == agent_config.model_dump(exclude_none=True)

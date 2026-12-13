@@ -32,7 +32,7 @@ from tau_rec.harness import LEGACY, HarnessProfile, timed_call
 from tau_rec.inspect_support.config import fill_unset
 from tau_rec.simulator.user_simulator import UserSimulator
 
-DEFAULT_USER_MODEL = "openai/gpt-5-mini"
+DEFAULT_USER_MODEL = "openai/gpt-5.4-mini-2026-03-17"  # gpt-5-mini was retired 2026-12-11
 
 _MESSAGE_TYPES: dict[str, type[ChatMessage]] = {
     "system": ChatMessageSystem,

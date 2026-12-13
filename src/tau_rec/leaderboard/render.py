@@ -20,6 +20,9 @@ from tau_rec.metrics.pass_k import aggregate_pass_k, pass_at_k
 # The simulator every seed config used. Changing the simulator moves scores by
 # ~13.7 pass^1 points against a ~28-point board span, so entries using anything
 # else are ranked in their own section rather than against the main table.
+# OpenAI retired gpt-5-mini on 2026-12-11. It stays the main table's standard:
+# runs with the new default simulator (gpt-5.4-mini-2026-03-17) are ranked in their own
+# section until reference agents are re-run under it.
 STANDARD_SIMULATOR = "gpt-5-mini"
 
 KS = (1, 2, 4)

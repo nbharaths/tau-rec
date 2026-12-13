@@ -185,15 +185,16 @@ as `src/tau_rec/inspect_task.py@tau_rec_movies`. The native `tau-rec run` path
 is unchanged and remains the reference.
 
 ```bash
-git clone https://github.com/nbharaths/tau-rec && cd tau-rec && git checkout v2.1.0 && uv sync
-# leaderboard-comparable (needs OPENAI_API_KEY for the default simulator):
+git clone https://github.com/nbharaths/tau-rec && cd tau-rec && git checkout v2.1.1 && uv sync
+# needs OPENAI_API_KEY for the default simulator:
 uv run inspect eval src/tau_rec/inspect_task.py@tau_rec_movies \
-  --model openai/gpt-5-mini -M responses_api=false
+  --model openai/gpt-5.4-mini-2026-03-17 -M responses_api=false
 ```
 
 The agent is the model you pass with `--model`. The user simulator is a
-separate model role; by default it is `openai/gpt-5-mini` on Chat Completions
-at temperature 1.0, so the default run needs `OPENAI_API_KEY` whatever the
+separate model role; by default it is `openai/gpt-5.4-mini-2026-03-17` on Chat Completions
+at temperature 1.0 (`gpt-5-mini`, the simulator behind the leaderboard's main
+table, was retired by OpenAI on 2026-12-11), so the default run needs `OPENAI_API_KEY` whatever the
 agent model is. The agent and simulator providers need their own SDKs:
 `anthropic` for `anthropic/...` and `google-genai` for `google/...`. Neither is
 installed by default; add one per run with `uv run --with anthropic inspect eval ...`
@@ -206,14 +207,16 @@ imported, which Inspect runs also do. In an air-gapped environment set
 native request settings for some OpenRouter models (whether `reasoning_effort`
 is sent), which the Inspect path mirrors, depend on which map loads.
 
-**Comparability.** `-M responses_api=false` keeps a gpt-5 agent on Chat
+**Comparability.** Runs with the current default simulator are not comparable
+to the leaderboard's main table, which used `gpt-5-mini`; the board ranks them in
+their own section. `-M responses_api=false` keeps a gpt-5 agent on Chat
 Completions, as the leaderboard runs do. To use a different simulator, pass the
 role in dict form and keep `responses_api: false` explicit:
 
 ```bash
 uv run inspect eval src/tau_rec/inspect_task.py@tau_rec_movies \
-  --model openai/gpt-5-mini -M responses_api=false \
-  --model-role 'user={model: openai/gpt-5-mini, model_args: {responses_api: false}, temperature: 1.0}'
+  --model openai/gpt-5.4-mini-2026-03-17 -M responses_api=false \
+  --model-role 'user={model: openai/gpt-5.4-mini-2026-03-17, model_args: {responses_api: false}, temperature: 1.0}'
 ```
 
 Naming the `user` role without `responses_api: false` puts a gpt-5 simulator on
@@ -229,7 +232,7 @@ k <= N:
 
 ```bash
 uv run inspect eval src/tau_rec/inspect_task.py@tau_rec_movies \
-  --model openai/gpt-5-mini -M responses_api=false \
+  --model openai/gpt-5.4-mini-2026-03-17 -M responses_api=false \
   --epochs 2 --epochs-reducer pass_k_1,pass_k_2
 ```
 

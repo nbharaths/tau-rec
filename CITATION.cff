@@ -9,7 +9,7 @@ authors:
   - family-names: "Narasimhan"
     given-names: "Karthik R"
     affiliation: "Princeton University"
-version: "2.1.0"
+version: "2.1.1"
 license: "MIT"
 repository-code: "https://github.com/nbharaths/tau-rec"
 keywords:

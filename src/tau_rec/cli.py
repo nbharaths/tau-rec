@@ -174,7 +174,10 @@ def _diff_signatures(prev: dict, curr: dict) -> dict[str, dict]:
                    "writing into the same directory, and rebuilds the results from every "
                    "trace on disk. Model, simulator, trials and track come from the manifest.")
 @click.option("--output", default=None, type=click.Path(), help="Output directory for results")
-@click.option("--simulator-model", default="gpt-5-mini", help="Simulator LLM model")
+# gpt-5-mini, the simulator of the leaderboard's main table, was retired by OpenAI
+# on 2026-12-11. gpt-5.4-mini keeps its difficulty (claude-code 53% vs 50%, hidden
+# tasks 33% vs 33%); OpenAI's named replacement, gpt-6.1-terra, did not (83%, 71%).
+@click.option("--simulator-model", default="gpt-5.4-mini-2026-03-17", help="Simulator LLM model")
 @click.option(
     "--simulator-mode",
     default="llm",

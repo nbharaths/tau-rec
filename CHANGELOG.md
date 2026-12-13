@@ -1,5 +1,21 @@
 # Changelog
 
+## v2.1.1 — replacement user simulator
+
+OpenAI retired `gpt-5-mini` (the alias and `gpt-5-mini-2025-08-07`) on 2026-12-11, so
+runs with the old default simulator failed with `NotFoundError`.
+
+- The default user simulator is now `gpt-5.4-mini-2026-03-17` (`tau-rec run --simulator-model`;
+  `openai/gpt-5.4-mini-2026-03-17` for the Inspect `user` role). Against the old simulator it
+  kept the benchmark's difficulty for claude-code on movies-v1 (53% vs 50%; hidden-
+  constraint tasks 33% vs 33%), while OpenAI's named replacement, `gpt-6.1-terra`,
+  raised them to 83% and 71%. litellm's bundled model list predates the new default;
+  offline runs should pass `--simulator-model openai/gpt-5.4-mini-2026-03-17`.
+- Leaderboard: the main table keeps `gpt-5-mini` as its standard simulator; entries
+  run with any other simulator, the new default included, are ranked in their own
+  section. No scores, entries or digests change.
+- README, CONTRIBUTING and the PR template updated to match.
+
 ## v2.1.0 — Inspect adapter
 
 Inspect adapter for movies-v1; no change to movies or books scoring.
