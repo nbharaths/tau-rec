@@ -4,6 +4,13 @@
 
 ### Fixed
 
+- The default user simulator is now `gpt-5.4-mini-2026-03-17`: OpenAI retired
+  `gpt-5-mini` (the alias and `gpt-5-mini-2025-08-07`) on 2026-12-11, so default
+  runs failed with `NotFoundError`. For claude-code on movies-v1 it kept the old
+  simulator's difficulty (53% vs 50%; hidden-constraint tasks 33% vs 33%), while
+  OpenAI's named replacement, `gpt-6.1-terra`, raised them to 83% and 71%. The
+  leaderboard's main table keeps `gpt-5-mini` as its standard; entries run with
+  another simulator are ranked in their own section. Also released as v2.1.1.
 - `scripts/verify_books_archive.py` also checks the quarantined first attempts
   stored under `quarantine/stall_attempt1/`, as its docstring says; all 219 in
   the released archives reproduce.

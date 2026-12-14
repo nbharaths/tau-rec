@@ -23,8 +23,9 @@ trials are welcome — `pass^4` at `n=4` can only take five distinct values per
 task, so higher `n` buys real resolution. Fewer than 4 will not be accepted:
 `pass^k` needs `n >= k`, and a task with too few trials counts as zero.
 
-Keep the simulator at the default `gpt-5-mini`. Changing it is allowed, but
-those entries are ranked in a separate section — the simulator is worth roughly
+The main table's simulator is `gpt-5-mini`, which OpenAI retired on 2026-12-11.
+Runs now default to `gpt-5.4-mini-2026-03-17`, which kept the old simulator's difficulty in
+our checks, but those entries are still ranked in a separate section: the simulator is worth roughly
 13.7 `pass^1` points against a board span of about 28, so it would be the
 largest uncontrolled variable on the page.
 
@@ -64,7 +65,7 @@ The result looks like this:
   "run_date": "2026-09-01",
   "reasoning_effort": "medium",
   "no_tools": false,
-  "simulator_model": "gpt-5-mini",
+  "simulator_model": "gpt-5.4-mini-2026-03-17",
   "harness_generation": "g1",
   "tau_rec_version": "0.1.0",
   "trials_per_task": 4,
