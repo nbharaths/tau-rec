@@ -15,10 +15,10 @@ layer, with no network and dummy keys:
 
 - Inspect: ``get_model("openai/gpt-5-mini", responses_api=False,
   http_client=httpx.AsyncClient(transport=httpx.MockTransport(...)))`` for the
-  agent (made Inspect's active model, as inside a sample) and for the default
+  agent (made Inspect's active model, as inside a sample), and the default
   ``user`` role model (``user_model()``, with the same client injected);
-- native: ``LiteLLMAgent`` and ``UserSimulator`` (``catalog=``, as ``tau-rec
-  run`` builds them in tools mode) on litellm 1.83.0, whose OpenAI client uses
+- native: ``LiteLLMAgent`` and ``UserSimulator`` on the same default model
+  (``catalog=``, as ``tau-rec run`` builds them in tools mode) on litellm 1.83.0, whose OpenAI client uses
   ``litellm.aclient_session``, set to an ``httpx.AsyncClient`` on a
   ``MockTransport``.
 
@@ -201,8 +201,10 @@ async def native_bodies(env: MoviesEnvironment, monkeypatch) -> Recorder:
     agent = LiteLLMAgent(
         "gpt-5-mini", system_prompt, toolkit.tool_definitions(), harness=env.harness,
     )
+    # The native simulator runs the same default model as the Inspect user role.
     simulator = UserSimulator(
-        "gpt-5-mini", task, spec=env.spec, catalog=env.catalog, harness=env.harness,
+        inspect_simulator.DEFAULT_USER_MODEL, task, spec=env.spec, catalog=env.catalog,
+        harness=env.harness,
     )
     try:
         await _orchestrator(env, agent, simulator, toolkit).run(TASK_ID, "gpt-5-mini", 0)
